@@ -1,0 +1,17 @@
+{
+  "name": "preposition-wireframe",
+  "private": true,
+  "description": "Our English — Preposition Practice MVP wireframe (Open Ink)",
+  "scripts": {
+    "dev": "openink dev",
+    "build": "openink build",
+    "validate": "openink validate",
+    "start": "openink dev"
+  },
+  "dependencies": {
+    "openink": "^0.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

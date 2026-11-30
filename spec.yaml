@@ -1,0 +1,488 @@
+# yaml-language-server: $schema=https://unpkg.com/openink/schema/spec.schema.json
+#
+# Our English — Preposition Practice MVP
+# Client showcase wireframe for Priscilla Ramcharan
+# Covers: guest try, lessons, fill-in / MCQ / word bank, check→retry→explain, resume, light admin
+
+name: Our English — Preposition Practice
+theme: color
+
+nav:
+  - { icon: home, label: Home, go: home }
+  - { icon: play, label: Practice, go: lessons }
+  - { icon: chart, label: Progress, go: dashboard }
+  - { icon: settings, label: Admin, go: admin }
+  - { icon: user, label: Account, go: login }
+  - { icon: image, label: Mobile, go: mobile }
+
+screens:
+  # ─── 1. Marketing / entry ─────────────────────────────────────────
+  - id: home
+    title: Home
+    note: >
+      Landing for guests. CTA to try a sample without signup, or go to lessons.
+      Brand-first hero; MVP is prepositions only.
+    blocks:
+      - type: row
+        between: true
+        children:
+          - { type: h3, text: Our English }
+          - type: row
+            children:
+              - { type: button, label: Try free sample, go: guest-sample }
+              - { type: button, label: Sign in, icon: user, go: login, primary: true }
+
+      - type: hero
+        title: Master English prepositions
+        text: Practice step by step. Check your answer. Try again. Then see why it fits.
+      - { type: button, label: Start practicing, icon: play, primary: true, go: lessons }
+
+      - type: grid
+        cols: 3
+        children:
+          - type: card
+            tone: blue
+            fill: true
+            title: Lessons that build
+            children:
+              - { type: text, text: "Start easy, then harder — each lesson builds on the last." }
+          - type: card
+            tone: green
+            fill: true
+            title: Check · retry · learn
+            children:
+              - { type: text, text: Instant feedback. Multiple tries before the explanation. }
+          - type: card
+            tone: purple
+            fill: true
+            title: Pause anytime
+            children:
+              - { type: text, text: Resume exactly where you left off. Revisit any section. }
+
+      - type: alert
+        kind: info
+        title: MVP focus
+        text: Preposition practice only — no AI tutor. Students think; we guide.
+
+      - { type: nextbar, label: Try a free sample (no account), go: guest-sample }
+
+  # ─── 2. Guest sample ──────────────────────────────────────────────
+  - id: guest-sample
+    title: Free sample
+    note: Guest can complete 2–3 questions without registration to lower friction.
+    blocks:
+      - { type: breadcrumb, items: [Home, Free sample] }
+      - { type: h1, text: Try it — no signup needed }
+      - { type: text, muted: true, text: Sample · Prepositions of place (in / on / at) }
+
+      - type: card
+        tone: blue
+        title: Question 1 of 3
+        children:
+          - { type: text, text: "The books are ___ the shelf." }
+          - { type: chips, options: [in, on, at], active: -1 }
+          - type: row
+            children:
+              - { type: button, label: Check answer, icon: check, primary: true, go: guest-retry }
+              - { type: button, label: Skip sample, go: login }
+
+      - { type: progress, value: 33, label: "Sample progress 1 / 3" }
+      - { type: nextbar, label: Back to home, go: home }
+
+  - id: guest-retry
+    title: Sample — try again
+    note: Wrong or first check — student gets another attempt before explanation.
+    blocks:
+      - { type: breadcrumb, items: [Home, Free sample, Try again] }
+      - type: alert
+        kind: warning
+        title: Not quite
+        text: Try once more. Hint — think about surfaces vs enclosed spaces.
+      - type: card
+        title: Question 1 of 3 · Attempt 2 of 3
+        children:
+          - { type: text, text: "The books are ___ the shelf." }
+          - { type: chips, options: [in, on, at], active: 1 }
+          - { type: button, label: Check again, icon: check, primary: true, go: guest-explain }
+      - { type: nextbar, label: Back, go: guest-sample }
+
+  - id: guest-explain
+    title: Sample — explanation
+    note: After retries (or correct answer), show why the preposition fits.
+    blocks:
+      - { type: breadcrumb, items: [Home, Free sample, Explanation] }
+      - type: alert
+        kind: success
+        title: Correct — on
+        text: "We use ON for surfaces. The shelf is a surface, so: on the shelf."
+      - type: card
+        tone: green
+        fill: true
+        title: Why this fits
+        children:
+          - { type: list, items: ["in = inside a space (in the box)", "on = on a surface (on the table)", "at = a point / place (at the door)"] }
+      - type: row
+        children:
+          - { type: button, label: Create free account, icon: user, primary: true, go: login }
+          - { type: button, label: Browse lessons, go: lessons }
+      - { type: nextbar, label: Continue sample → lessons, go: lessons }
+
+  # ─── 3. Auth ──────────────────────────────────────────────────────
+  - id: login
+    title: Sign in
+    note: Simple student accounts. Guest path remains available from home.
+    blocks:
+      - { type: h1, text: Sign in }
+      - { type: text, muted: true, text: Save progress and resume where you left off. }
+      - type: card
+        children:
+          - { type: input, label: Email, placeholder: you@email.com }
+          - { type: input, label: Password, placeholder: "••••••••" }
+          - { type: button, label: Sign in, primary: true, go: dashboard }
+          - { type: divider }
+          - { type: button, label: Create account, go: dashboard, toast: Account created — welcome! }
+          - { type: link, text: Continue as guest sample, go: guest-sample }
+      - { type: nextbar, label: Skip to dashboard (demo), go: dashboard }
+
+  # ─── 4. Student dashboard ─────────────────────────────────────────
+  - id: dashboard
+    title: My progress
+    note: Resume CTA, streaks, progress by level, review mistakes queue.
+    blocks:
+      - type: row
+        between: true
+        children:
+          - type: stack
+            children:
+              - { type: h1, text: "Welcome back, Sam" }
+              - { type: text, muted: true, text: Pick up where you left off — or revisit a section. }
+          - { type: avatar, name: Sam Learner, sub: Student, size: 40 }
+
+      - type: grid
+        cols: 3
+        children:
+          - { type: stat, tone: blue, fill: true, label: Streak, value: "5 days", delta: "Keep going", trend: up }
+          - { type: stat, tone: green, fill: true, label: Lessons done, value: "12 / 40", delta: "30%", trend: up }
+          - { type: stat, tone: orange, fill: true, label: To review, value: "7", delta: "Mistakes queue", trend: flat }
+
+      - type: card
+        tone: blue
+        fill: true
+        title: Continue
+        children:
+          - { type: h3, text: "Lesson 4 — Prepositions of time (at / on / in)" }
+          - { type: progress, value: 60, label: "60% · Question 6 of 10" }
+          - { type: button, label: Resume lesson (Fill-in → MCQ → Word bank), icon: play, primary: true, go: exercise-fill }
+
+      - type: grid
+        cols: 2
+        children:
+          - type: card
+            title: Paths
+            children:
+              - { type: list, items: ["Beginner · Place (in/on/at)", "Intermediate · Time", "Advanced · Movement"] }
+              - { type: button, label: Open lesson map, go: lessons }
+          - type: card
+            title: Review mistakes
+            children:
+              - { type: text, text: Spaced practice for items you missed. }
+              - { type: button, label: Review now, icon: star, go: review }
+
+      - { type: nextbar, label: Go to all lessons, go: lessons }
+
+  # ─── 5. Lesson map (progressive difficulty) ───────────────────────
+  - id: lessons
+    title: Lessons
+    note: Ordered path. Locked later lessons until earlier ones complete (soft gate).
+    blocks:
+      - type: row
+        between: true
+        children:
+          - { type: h1, text: Preposition lessons }
+          - { type: chips, options: [All, Beginner, Intermediate, Advanced], active: 0 }
+
+      - { type: steps, items: [Place, Time, Movement, Phrasal pairs, Mixed review], active: 1 }
+
+      - type: grid
+        cols: 2
+        children:
+          - type: card
+            tone: green
+            title: "1 · Place — in / on / at"
+            children:
+              - { type: badge, text: Completed }
+              - { type: progress, value: 100, label: Done }
+              - { type: button, label: Revisit, go: exercise-fill }
+          - type: card
+            tone: blue
+            fill: true
+            title: "2 · Time — at / on / in"
+            children:
+              - { type: badge, text: In progress }
+              - { type: progress, value: 60, label: "6 / 10" }
+              - { type: button, label: Continue, primary: true, go: exercise-fill }
+          - type: card
+            title: "3 · Movement — to / into / onto"
+            children:
+              - { type: badge, text: Locked }
+              - { type: text, muted: true, text: Unlocks after Time lesson. }
+          - type: card
+            title: "4 · Mixed challenge"
+            children:
+              - { type: badge, text: Locked }
+              - { type: text, muted: true, text: Final mixed set with word bank. }
+              - { type: button, label: Preview word-bank style, go: exercise-wordbank }
+
+      - type: alert
+        kind: info
+        title: Difficulty builds
+        text: Each lesson reuses earlier patterns and adds new ones — no random jump ahead.
+
+      - { type: nextbar, label: Open current exercise, go: exercise-fill }
+
+  # ─── 6. Exercise — fill in the blank ──────────────────────────────
+  - id: exercise-fill
+    title: Exercise · Fill in
+    note: Core practice screen. Blank in sentence; student types or picks. Use type chips to jump Fill-in / MCQ / Word bank.
+    blocks:
+      - type: row
+        between: true
+        children:
+          - { type: breadcrumb, items: [Lessons, Time, Q6] }
+          - { type: badge, text: "Attempt 1 of 3" }
+
+      - { type: progress, value: 60, label: "Lesson progress · 6 / 10" }
+
+      - type: row
+        between: true
+        children:
+          - type: row
+            children:
+              - { type: button, label: Fill-in, primary: true, toast: You are on Fill-in }
+              - { type: button, label: Multiple choice, go: exercise-mcq }
+              - { type: button, label: Word bank, go: exercise-wordbank }
+          - { type: text, muted: true, text: "Question types in this lesson →" }
+
+      - type: card
+        tone: blue
+        title: Fill in the blank
+        children:
+          - { type: h3, text: "She usually arrives ___ Monday morning." }
+          - { type: input, label: Your answer, placeholder: Type a preposition… }
+          - type: row
+            children:
+              - { type: button, label: Check, icon: check, primary: true, go: exercise-wrong }
+              - { type: button, label: Hint, icon: info, toast: "Think days vs months vs clock times." }
+              - { type: button, label: Save & exit, go: dashboard }
+
+      - { type: nextbar, label: Next type → Multiple choice (MCQ), go: exercise-mcq }
+
+  # ─── 7. Wrong → retry ─────────────────────────────────────────────
+  - id: exercise-wrong
+    title: Exercise · Try again
+    note: Instant feedback; multiple attempts before revealing explanation.
+    blocks:
+      - type: alert
+        kind: warning
+        title: Not quite yet
+        text: Attempt 2 of 3. You can try again before we show the full explanation.
+      - type: card
+        title: Fill in the blank
+        children:
+          - { type: h3, text: "She usually arrives ___ Monday morning." }
+          - { type: input, label: Your answer, placeholder: Try again… }
+          - type: row
+            children:
+              - { type: button, label: Check again, icon: check, primary: true, go: exercise-explain }
+              - { type: button, label: Switch to multiple choice, go: exercise-mcq }
+      - { type: nextbar, label: Save progress & leave, go: dashboard }
+
+  # ─── 8. Explanation after retries / correct ───────────────────────
+  - id: exercise-explain
+    title: Exercise · Explanation
+    note: Rule + examples. Then next question or end of lesson.
+    blocks:
+      - type: alert
+        kind: success
+        title: "Answer — on"
+        text: Days and dates use ON (on Monday, on 5 May).
+      - type: card
+        tone: green
+        fill: true
+        title: Why this preposition fits
+        children:
+          - { type: list, items: ["at = clock times (at 9am)", "on = days / dates (on Monday)", "in = months / years / parts of day (in July, in the morning)"] }
+          - { type: note, text: "Tip: ‘Monday morning’ still takes ON because the day leads." }
+      - type: row
+        children:
+          - { type: button, label: Next question, icon: arrow-right, primary: true, go: exercise-mcq }
+          - { type: button, label: Add to review later, icon: bookmark, toast: Saved to review queue }
+          - { type: button, label: End session, go: dashboard }
+      - { type: nextbar, label: Next — multiple choice, go: exercise-mcq }
+
+  # ─── 9. Exercise — MCQ / dropdown in passage ──────────────────────
+  - id: exercise-mcq
+    title: Exercise · Multiple choice
+    note: Dropdown / chips embedded in a short reading passage.
+    blocks:
+      - { type: breadcrumb, items: [Lessons, Time, Q7 · MCQ] }
+      - { type: progress, value: 70, label: "7 / 10" }
+
+      - type: row
+        children:
+          - { type: button, label: Fill-in, go: exercise-fill }
+          - { type: button, label: Multiple choice, primary: true, toast: You are on MCQ }
+          - { type: button, label: Word bank, go: exercise-wordbank }
+
+      - type: alert
+        kind: info
+        title: Multiple choice (MCQ)
+        text: Student picks from options — recognition practice. Same check → retry → explain loop.
+
+      - type: card
+        tone: purple
+        fill: true
+        title: Choose the best preposition
+        children:
+          - { type: text, text: "Read the short passage and pick the best option." }
+          - { type: h3, text: "We will meet ___ the station ___ noon." }
+          - type: grid
+            cols: 2
+            children:
+              - { type: select, label: Blank 1, options: [in, on, at], selected: 2 }
+              - { type: select, label: Blank 2, options: [in, on, at], selected: 2 }
+          - { type: button, label: Check answers, icon: check, primary: true, go: exercise-explain }
+
+      - { type: nextbar, label: Next type → Word bank, go: exercise-wordbank }
+
+  # ─── 10. Exercise — word bank ─────────────────────────────────────
+  - id: exercise-wordbank
+    title: Exercise · Word bank
+    note: Student picks from a bank of prepositions (drag/tap into blanks).
+    blocks:
+      - { type: breadcrumb, items: [Lessons, Mixed, Word bank] }
+      - { type: h1, text: Word bank }
+
+      - type: row
+        children:
+          - { type: button, label: Fill-in, go: exercise-fill }
+          - { type: button, label: Multiple choice, go: exercise-mcq }
+          - { type: button, label: Word bank, primary: true, toast: You are on Word bank }
+
+      - { type: text, muted: true, text: "Tap a word, then tap a blank — or drag on desktop." }
+
+      - type: card
+        title: Complete the sentences
+        children:
+          - { type: text, text: "1. Put the keys ___ the table." }
+          - { type: text, text: "2. She jumped ___ the pool." }
+          - { type: text, text: "3. They live ___ London." }
+          - { type: divider }
+          - { type: chips, options: [in, on, at, into, onto, to], active: -1 }
+          - type: row
+            children:
+              - { type: button, label: Check all, icon: check, primary: true, go: exercise-explain }
+              - { type: button, label: Clear, toast: Cleared selections }
+
+      - { type: nextbar, label: Finish → review queue, go: review }
+
+  # ─── 11. Review mistakes ──────────────────────────────────────────
+  - id: review
+    title: Review mistakes
+    note: Queue of missed items for spaced revisit.
+    blocks:
+      - { type: h1, text: Review mistakes }
+      - { type: text, muted: true, text: Items you missed — practice again until they stick. }
+
+      - type: card
+        children:
+          - type: list
+            items:
+              - "on vs in — ‘___ Monday’"
+              - "at vs in — ‘___ the airport’"
+              - "into vs in — movement into water"
+          - { type: button, label: Practice this set, icon: play, primary: true, go: exercise-fill }
+
+      - { type: nextbar, label: Back to dashboard, go: dashboard }
+
+  # ─── 12. Light admin / CMS ────────────────────────────────────────
+  - id: admin
+    title: Admin · Content
+    note: Light CMS for Priscilla — add lessons, items, explanations. No AI required.
+    blocks:
+      - type: row
+        between: true
+        children:
+          - { type: h1, text: Content admin }
+          - { type: button, label: New exercise, icon: plus, primary: true, open: new-item }
+
+      - type: grid
+        cols: 3
+        children:
+          - { type: stat, tone: blue, fill: true, label: Lessons, value: "8" }
+          - { type: stat, tone: green, fill: true, label: Exercises, value: "96" }
+          - { type: stat, tone: purple, fill: true, label: Students, value: "42" }
+
+      - type: card
+        title: Lessons
+        children:
+          - type: list
+            items:
+              - "Place — in/on/at · 12 items · Published"
+              - "Time — at/on/in · 10 items · Draft"
+              - "Movement — to/into/onto · 8 items · Draft"
+          - { type: button, label: Edit Time lesson, icon: edit, go: admin-edit }
+
+      - { type: nextbar, label: Back to student view, go: dashboard }
+
+  - id: admin-edit
+    title: Admin · Edit exercise
+    note: Author writes sentence, blanks, options, correct answer, explanation.
+    blocks:
+      - { type: breadcrumb, items: [Admin, Time lesson, Edit item] }
+      - { type: h1, text: Edit exercise item }
+      - type: card
+        children:
+          - { type: input, label: Sentence (use ___ for blank), placeholder: "She arrives ___ Monday." }
+          - { type: select, label: Type, options: [Fill in, Multiple choice, Word bank], selected: 0 }
+          - { type: input, label: Correct answer, placeholder: on }
+          - { type: input, label: Options (comma-separated), placeholder: "in, on, at" }
+          - { type: textarea, label: Explanation (why it fits), placeholder: "Days and dates use ON…" }
+          - { type: select, label: Level, options: [Beginner, Intermediate, Advanced], selected: 1 }
+          - type: row
+            children:
+              - { type: button, label: Save, icon: check, primary: true, toast: Saved }
+              - { type: button, label: Preview as student, go: exercise-fill }
+      - { type: nextbar, label: Back to admin, go: admin }
+
+  # ─── 13. Mobile frame (showcase responsive) ───────────────────────
+  - id: mobile
+    title: Mobile · Practice
+    note: Same exercise flow in a phone frame for client showcase.
+    blocks:
+      - { type: h2, text: Mobile preview }
+      - { type: text, muted: true, text: MVP is mobile-first — practice on the go. }
+      - type: device
+        kind: phone
+        children:
+          - { type: h3, text: Our English }
+          - { type: progress, value: 60, label: "6 / 10" }
+          - type: card
+            title: Fill in
+            children:
+              - { type: text, text: "She arrives ___ Monday." }
+              - { type: chips, options: [in, on, at], active: -1 }
+              - { type: button, label: Check, primary: true, go: exercise-wrong }
+          - { type: tabbar, items: [{ icon: home, label: Home, go: home }, { icon: play, label: Practice, go: lessons }, { icon: chart, label: Progress, go: dashboard }, { icon: user, label: Me, go: login }] }
+      - { type: nextbar, label: Back to home, go: home }
+
+modals:
+  - id: new-item
+    title: New exercise
+    children:
+      - { type: input, label: Lesson, placeholder: Time — at/on/in }
+      - { type: select, label: Type, options: [Fill in, Multiple choice, Word bank], selected: 0 }
+      - type: row
+        children:
+          - { type: button, label: Create, primary: true, close: true, go: admin-edit }
+          - { type: button, label: Cancel, close: true }
